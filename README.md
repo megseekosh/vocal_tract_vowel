@@ -47,8 +47,6 @@ Throughout these notebooks, the output from the cells has been cleared as it con
 
 ## Other scripts in this repo
 
-`calculate_CoV.py` - short script to compute the coefficient of variation of formant measurements; vowel-extrinsic and intrinsic options
-
 ## Citations
 
 Watanabe, A. (2001). Formant estimation method using inverse-filter control. _IEEE Transactions on Speech and Audio Processing_, 9(_4_), 317-326.

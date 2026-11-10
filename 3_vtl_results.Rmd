@@ -40,7 +40,7 @@ library("car")
 
 The primary research question in this study asks if children's vowel variation decreases over the course of development in a language with a three-vowel contrast. The results for the first experiment begin with descriptive statistics of the participants' formant patterns by age, prior to speaker normalization, for the three phonemic vowels /a, i, u/. Then, the formant measures for these phonemic vowels are normalized using one of the scaling techniques - $\Delta$F - described in the methods section. Using these normalized data, a series of models are fit to predict the degree of participants' vowel dispersion and determine if vowel variability decreases over the course of development, as predicted in previous work (Eguchi & Hirsch, 1962; Lee et al., 1999; Ménard et al., 2007). The second half of the results section is devoted to comparing the uniform ($\Delta$F) and non-uniform (Lobanov) formant frequency scaling techniques. 
 
-All analyses were conducted in the RStudio computing environment (version: 1.2.5019; {rstudio}. Data visualizations were created with {ggplot2} {ggplot2}. Modeling was conducted using the {lme4} {lme4}, {lmerTest} {lmertest}, and {glmmTMB} {glmmtmb} packages and summaries were presented with {papaja} {papaja} and {Stargazer} {stargazer}. Tests of residual normality were conducted using the {normtest} package {normtest}. The significance of potential model parameters was determined using a combination of log-likelihood comparisons between models, AIC estimations, and p-values procured from model summaries. In all models, continuous predictors were mean-centered to facilitate model interpretation.
+All analyses were conducted in the RStudio computing environment (version: 1.2.5019; {rstudio}. Data visualizations were created with {ggplot2} {ggplot2}. Modeling was conducted using the {lme4} {lme4} and {glmmTMB} {glmmtmb} packages and summaries were presented with {papaja} {papaja} and {Stargazer} {stargazer}. The significance of potential model parameters was determined using a combination of log-likelihood comparisons between models, AIC estimations, and p-values procured from model summaries. In all models, continuous predictors were mean-centered to facilitate model interpretation.
 
 ```{python, include=FALSE}
 import os, sys, fnmatch
@@ -53,7 +53,7 @@ import matplotlib.pyplot as plt
 
 ```{python, warning=FALSE, include=FALSE}
 # read in data
-formants = pd.read_csv('/Users/Meg/Box Sync/Dissertation/Experiment_1/analysis/analysis_scripts/cleaned_vowels_eo.anonymized.csv') # all speakers
+formants = pd.read_csv('data/cleaned_vowels_eo.anonymized.csv') # all speakers
 ```
 
 ```{python, include=FALSE}
@@ -234,15 +234,15 @@ final_results = pd.merge(almost_final_results, cavity_results, on='spkr')
 
 ```{python, include=FALSE}
 # spit out vtl measurements
-final_results.to_csv('/Users/Meg/Box Sync/Dissertation/Experiment_1/analysis/analysis_scripts/formants_vtlength_eo.csv', index=False, header=True)
+final_results.to_csv('output/formants_vtlength_eo.csv', index=False, header=True)
 ```
 
 ```{r, read in vtl data, include=FALSE}
 # for now we're going to read the df back in using R 
 #but eventually would be good to avoid writing out and reading back in df
-measurements <- read.csv('/Users/Meg/Box Sync/Dissertation/Experiment_1/analysis/analysis_scripts/formants_vtlength_eo.csv')
+measurements <- read.csv('output/formants_vtlength_eo.csv')
 
-meta_data <- read.csv('/Users/Meg/Box Sync/Diss_data/Fall_2019_LRAP/Word_lists/speaker_metadata_anonymized.csv', header = TRUE)# read in metadata
+meta_data <- read.csv('speaker_metadata_anonymized.csv', header = TRUE)# read in metadata
 
 vtl_meta <- merge(meta_data, measurements, by = c('spkr', 'age_yrs'))
 
@@ -364,7 +364,7 @@ vls_removed_tbl_ch4 <- vls2_ch4 %>% # how many categories removed? (by phone and
   spread(key = "Phone", value = "n") 
 
 # now create the data to output
-write.csv(vls_removed_tbl_ch4, '/Users/Meg/Box Sync/Dissertation/Experiment_3/results/vls_removed_tbl_ch4.csv', row.names = FALSE)
+write.csv(vls_removed_tbl_ch4, 'output/vls_removed_tbl_ch4.csv', row.names = FALSE)
 ```
 
 \subsection{Vowel category dispersion}
@@ -973,7 +973,7 @@ lobanov_normed <- merge(lobanov_bound, vtl_data2, by = c("spkr", "Phone", "f1_mi
 ```
 
 ```{r write out data for ch4, include=FALSE}
-write.csv(lobanov_normed, '/Users/Meg/Box Sync/Dissertation/Experiment_3/results/lobanov_data.csv', row.names = FALSE)
+write.csv(lobanov_normed, 'output/lobanov_data.csv', row.names = FALSE)
 ```
 
 ```{r, plot-raw-lobanov-data, echo=FALSE, fig.cap='Lobanov-normalized vowels by age: \n adults and children'}
@@ -1214,9 +1214,9 @@ The decision was made to calculate formant frequency *ratios* because doing so d
 
 Finally, we chose F1 to F2 and F2 to F3 ratios for [a] in particular because it has been predicted that the ratio between F1 and F2 for [a] is larger in children than adults and that the ratio between F2 and F3 for [a] is smaller in children than adults (Ménard et al., 2007). We additionally opted to calculate formant ratios for [a], instead of [i] or [u], as Helmholtz resonators are the source of (some of) the formants of [i] and [u]. Since Helmholtz resonators reflect constriction length and area, in addition to cavity length and volume, these were less ideal options to reflect the ratio between cavity sizes in the children. 
 
-Before splitting the children into groups on the basis of these formant ratios, we performed an additional check on our assumptions concerning the ratios between back- and front-affiliated formants. To do that, the hypotheses concerning the formant ratios were evaluated on two data sets containing formant measurements from adult speakers. Like the child vocal tract, though to a lesser extent, the female adult vocal tract has a smaller pharyngeal cavity relative to oral. Consequently, to validate the formant ratio approach, we calculated the mean F1, F2, and F3 for [a] over all of the adult speakers in the classic Petersen & Barney (1952) vowel dataset and also the Hillenbrand et al. (1995) vowel dataset using the phonTools R library (Barreda, 2015). The Petersen & Barney dataset contained n=28 adult women and n=33 adult men and the Hillenbrand et al. dataset contained n=48 adult women and n=45 adult men. Overall, we confirmed the relationship between F1 and F2 for [a]: in the Petersen & Barney dataset, women had a higher average F1:F2 ratio (female mean=0.70, sd=0.06) than men (male mean=0.66, sd=0.04). This was also the case for F1:F2 in the Hillenbrand dataset: F1:F2 for women (mean=0.61, sd=0.07) and F1:F2 for men (mean=0.58, sd=0.06). 
+Before splitting the children into groups on the basis of these formant ratios, we performed an additional check on our assumptions concerning the ratios between back- and front-affiliated formants. To do that, the hypotheses concerning the formant ratios were evaluated on two data sets containing formant measurements from adult speakers. Like the child vocal tract, though to a lesser extent, the female adult vocal tract has a smaller pharyngeal cavity relative to oral. Consequently, to validate the formant ratio approach, we calculated the mean F1, F2, and F3 for [a] over all of the adult speakers in the classic Peterson & Barney (1952) vowel dataset and also the Hillenbrand et al. (1995) vowel dataset using the phonTools R library (Barreda, 2015). The Peterson & Barney dataset contained n=28 adult women and n=33 adult men and the Hillenbrand et al. dataset contained n=48 adult women and n=45 adult men. Overall, we confirmed the relationship between F1 and F2 for [a]: in the Peterson & Barney dataset, women had a higher average F1:F2 ratio (female mean=0.70, sd=0.06) than men (male mean=0.66, sd=0.04). This was also the case for F1:F2 in the Hillenbrand dataset: F1:F2 for women (mean=0.61, sd=0.07) and F1:F2 for men (mean=0.58, sd=0.06). 
 
-The ratio between F2 and F3 in the datasets was less straightforward. As anticipated, women had a smaller F2:F3 ratio in the Petersen & Barney dataset, though this difference was slight (female: mean=0.44, sd=0.05, male: mean=0.45, sd=0.06). However, women had a larger average F2:F3 ratio in the Hillenbrand data (female: mean=0.54, sd=0.05, male: mean=0.52, sd=0.06). As a result of this, although we factor both F1:F2 and F2:F3 into the calculation of the median split by children, we rely only on the F1:F2 ratio for our statistical modeling procedure presented in the following section becuase that ratio appears to be the most reliable indicator of cavity size.
+The ratio between F2 and F3 in the datasets was less straightforward. As anticipated, women had a smaller F2:F3 ratio in the Peterson & Barney dataset, though this difference was slight (female: mean=0.44, sd=0.05, male: mean=0.45, sd=0.06). However, women had a larger average F2:F3 ratio in the Hillenbrand data (female: mean=0.54, sd=0.05, male: mean=0.52, sd=0.06). As a result of this, although we factor both F1:F2 and F2:F3 into the calculation of the median split by children, we rely only on the F1:F2 ratio for our statistical modeling procedure presented in the following section becuase that ratio appears to be the most reliable indicator of cavity size.
 
 Having confirmed that the formant ratios do reflect differences in cavity size, we turned to the calculations of formant ratios for the children in the current study. To do this, we calculated the mean F1, F2, and F3 for [a] for each child. (Participant c64 only had one valid [a] token, so formant ratios for that participant were not computed and c64 is not included in the following analyses.) Then, we calculated the median F1:F2 ratio and F2:F3 ratio for [a] over all the children. Those children who had both a higher F1:F2 ratio *and* lower F2:F3 ratio for [a] were classified as "child-like" articulators. Children who did not satisfy both criteria were classified as "adult-like" articulators. So a child who only had a higher F1:F2 ratio or only a lower F2:F3 ratio was not classified as child-like. This method allowed us to maximally conservative in the classification of the children. 
 
