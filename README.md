@@ -51,5 +51,7 @@ Throughout these notebooks, the output from the cells has been cleared as it con
 
 Watanabe, A. (2001). Formant estimation method using inverse-filter control. _IEEE Transactions on Speech and Audio Processing_, 9(_4_), 317-326.
 
+Note (added 2026). `3_vtl_results.Rmd` randomly samples 10 tokens per speaker and vowel. The original analysis did not set a random seed, so the exact sample cannot be recovered. A seed was added in 2026, and some values that depend on the sample differ slightly from those in the dissertation.
+
 
 
