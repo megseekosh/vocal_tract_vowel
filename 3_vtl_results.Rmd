@@ -240,9 +240,9 @@ final_results.to_csv('output/formants_vtlength_eo.csv', index=False, header=True
 ```{r, read in vtl data, include=FALSE}
 # for now we're going to read the df back in using R 
 #but eventually would be good to avoid writing out and reading back in df
-measurements <- read.csv('output/formants_vtlength_eo.csv')
+measurements <- read.csv('output/formants_vtlength_eo.csv', stringsAsFactors = TRUE)
 
-meta_data <- read.csv('speaker_metadata_anonymized.csv', header = TRUE)# read in metadata
+meta_data <- read.csv('speaker_metadata_anonymized.csv', header = TRUE, stringsAsFactors = TRUE)# read in metadata
 
 vtl_meta <- merge(meta_data, measurements, by = c('spkr', 'age_yrs'))
 
@@ -304,6 +304,7 @@ f1_normed_10minus <- vls_normed_rmvd %>%
   select(-n, -non_na_count_f2, -non_na_count_f1) %>%
   as.data.frame() 
 
+set.seed(123) # added in 2026 so that the random samples below are the same on every run
 f1_normed_rmvd <- vls_normed_rmvd %>% 
   mutate(n=non_na_count_f1) %>% 
   filter(n > 10) %>% # get all categories with more than 10 observations
@@ -1163,6 +1164,8 @@ lob_space_rms$Phone <- plyr::mapvalues(lob_space_rms$Phone, from=c("diff_rms_a",
 # first make delimiting variables
 lob_space_rms$method <- "Lobanov"
 delta_space_rms$method <- "DeltaF"
+lob_space_rms$Age <- as.character(lob_space_rms$Age) # one is a factor and one is ordered; current dplyr will not combine them
+delta_space_rms$Age <- as.character(delta_space_rms$Age)
 
 normed_compare_rms <- 
   rbind(lob_space_rms, delta_space_rms) %>% # then combine
