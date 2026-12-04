@@ -45,8 +45,6 @@ Throughout these notebooks, the output from the cells has been cleared as it con
 `speaker_metadata_anonymized.csv` - dataframe containing speaker metadata
 
 
-## Other scripts in this repo
-
 ## Citations
 
 Watanabe, A. (2001). Formant estimation method using inverse-filter control. _IEEE Transactions on Speech and Audio Processing_, 9(_4_), 317-326.
